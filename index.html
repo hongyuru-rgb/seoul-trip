@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首爾 · 4.22–4.26</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=Noto+Sans+TC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FEFCF6;--paper:#FDF8EE;--card:#FFFFFF;
+  --ink:#2D2416;--ink2:#5A4A30;--ink3:#9A8668;--ink4:#C4AE88;
+  --border:#EDE0C4;--border2:#D9C8A4;
+  --rust:#C8521A;--rust-bg:#FEF0E8;--rust-border:#F4C0A0;
+  --sage:#3A7A58;--sage-bg:#EAF4EE;--sage-border:#A8D8BC;
+  --amber:#C9A030;--amber-bg:#FEF4D0;--amber-border:#F0D878;
+  --lav:#7060C0;--lav-bg:#F0EEF8;--lav-border:#C8C0E8;
+  --rose:#C04060;--rose-bg:#FEF0F2;--rose-border:#F4B8C8;
+  --blue:#3060A0;--blue-bg:#EEF4FA;--blue-border:#B8D0E8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Noto Sans TC',sans-serif;background:var(--cream);color:var(--ink);font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased;}
+a{color:inherit;text-decoration:none;}
+
+/* HERO */
+.hero{background:var(--paper);border-bottom:2px solid var(--border);padding:3rem 1.5rem 2.5rem;text-align:center;position:relative;overflow:hidden;}
+
+.hero-eyebrow{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink4);margin-bottom:.75rem;}
+
+.hero-title{font-family:'Noto Serif TC',serif;font-size:clamp(30px,8vw,50px);font-weight:600;color:var(--ink);line-height:1.1;}
+
+.hero-date{font-size:13px;color:var(--ink3);margin-top:1.1rem;margin-bottom:1.5rem;letter-spacing:.06em;}
+.hero-chips{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;}
+.hero-chip{background:var(--card);border:2px solid var(--border2);border-radius:99px;padding:5px 14px;font-size:11px;color:var(--ink2);}
+
+/* TABS */
+.top-bar{background:var(--card);border-bottom:2px solid var(--border);display:flex;position:sticky;top:0;z-index:200;}
+.top-tab{flex:1;padding:14px 4px;text-align:center;font-size:12px;color:var(--ink3);cursor:pointer;border-bottom:3px solid transparent;transition:color .2s,border-color .2s;letter-spacing:.04em;}
+.top-tab.active{color:var(--rust);border-bottom-color:var(--rust);font-weight:500;}
+
+/* LAYOUT */
+.main{max-width:640px;margin:0 auto;padding:1.5rem 1rem 5rem;}
+.tab-section{display:none;}
+.tab-section.active{display:block;}
+
+/* SEC DIVIDER */
+.sec-div{display:flex;align-items:center;gap:10px;margin:1.5rem 0 1rem;}
+.sec-line{flex:1;}
+.sec-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink4);white-space:nowrap;font-weight:500;}
+
+/* CARDS BASE */
+.card-base{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:1.25rem;margin-bottom:10px;}
+
+/* FLIGHT */
+.flight-card{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:1.25rem;margin-bottom:10px;position:relative;overflow:hidden;}
+.flight-stripe{position:absolute;top:0;left:0;right:0;height:4px;}
+.flight-badge{display:inline-block;background:var(--amber-bg);border:1.5px solid var(--amber-border);border-radius:6px;padding:2px 9px;font-size:11px;color:#7A5810;font-weight:500;margin-bottom:10px;}
+.flight-badge.ret{background:var(--paper);border-color:var(--border2);color:var(--ink2);}
+.flight-row{display:flex;align-items:center;margin-bottom:8px;}
+.flight-iata{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;color:var(--ink);}
+.flight-mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0 12px;}
+.flight-dur{font-size:9px;color:var(--ink4);}
+.flight-track{width:100%;height:1.5px;background:var(--border2);border-radius:99px;}
+.flight-times{display:flex;justify-content:space-between;margin-bottom:8px;}
+.ft-time{font-size:17px;font-weight:500;color:var(--ink);letter-spacing:-.02em;}
+.ft-sub{font-size:10px;color:var(--ink3);}
+.flight-meta{display:flex;justify-content:space-between;padding-top:8px;border-top:1.5px dashed var(--border);}
+.flight-sep{display:flex;align-items:center;gap:8px;margin:12px 0;font-size:11px;color:var(--ink4);}
+.flight-sep::before,.flight-sep::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* HOTEL */
+.field-label{font-size:11px;color:var(--ink3);margin-bottom:4px;}
+.field-input{width:100%;border:2px solid var(--border);border-radius:10px;padding:9px 12px;font-size:13px;font-family:inherit;background:var(--paper);color:var(--ink);transition:border-color .2s;margin-bottom:8px;}
+.field-input:focus{outline:none;border-color:var(--amber);}
+.hotel-result{background:var(--amber-bg);border:2px solid var(--amber-border);border-radius:10px;padding:9px 12px;font-size:13px;color:#7A5810;display:none;margin-top:4px;}
+.hotel-result.show{display:block;}
+
+/* DAY OVERVIEW */
+.day-ov{background:var(--card);border:2px solid var(--border);border-radius:20px;margin-bottom:10px;overflow:hidden;}
+.day-ov-head{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;user-select:none;transition:background .15s;}
+.day-ov-head:hover{background:var(--paper);}
+.day-ov-num{font-family:'Noto Serif TC',serif;font-size:22px;font-weight:600;color:var(--rust);min-width:32px;line-height:1;}
+.day-ov-info{flex:1;}
+.day-ov-title{font-size:14px;font-weight:500;}
+.day-ov-meta{font-size:11px;color:var(--ink3);margin-top:1px;}
+.day-ov-arrow{width:26px;height:26px;border-radius:50%;background:var(--paper);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink3);flex-shrink:0;transition:transform .25s;}
+.day-ov-body{display:none;padding:0 16px 14px;border-top:1.5px dashed var(--border);}
+.day-ov-body.open{display:block;}
+
+/* GMAP STYLE LIST */
+.gmap-list{list-style:none;margin-top:10px;}
+.gmap-item{display:flex;align-items:flex-start;gap:10px;padding:9px 0;border-bottom:1px solid #F0E8D4;}
+.gmap-item:last-child{border-bottom:none;}
+.gmap-num{min-width:22px;height:22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;color:white;font-weight:600;flex-shrink:0;margin-top:2px;}
+.gmap-info{flex:1;}
+.gmap-name{font-size:13px;font-weight:500;color:var(--ink);}
+.gmap-sub{font-size:11px;color:var(--ink3);margin-top:1px;}
+.gmap-tag{font-size:11px;color:var(--rust);margin-top:1px;}
+.gmap-time{font-size:12px;color:var(--ink3);font-weight:500;flex-shrink:0;padding-top:2px;}
+.open-route{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:white;border-radius:10px;padding:7px 16px;font-size:12px;margin-top:10px;cursor:pointer;font-family:inherit;border:none;transition:opacity .15s;}
+.open-route:hover{opacity:.8;}
+
+/* CURRENCY */
+.curr-hero{background:var(--ink);border-radius:20px;padding:1.5rem;margin-bottom:12px;color:white;position:relative;overflow:hidden;}
+.curr-deco{position:absolute;right:-10px;top:-20px;font-family:'Noto Serif TC',serif;font-size:110px;opacity:.06;pointer-events:none;line-height:1;}
+.curr-eye{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);margin-bottom:6px;}
+.curr-rate{font-family:'Noto Serif TC',serif;font-size:26px;font-weight:600;margin-bottom:3px;}
+.curr-sub{font-size:11px;color:rgba(255,255,255,.4);}
+.rate-row{display:flex;align-items:center;gap:8px;margin-top:12px;}
+.rate-lbl{font-size:11px;color:rgba(255,255,255,.5);white-space:nowrap;}
+.rate-inp{width:90px;border:1.5px solid rgba(255,255,255,.2);border-radius:8px;padding:5px 10px;font-size:13px;font-family:inherit;background:rgba(255,255,255,.08);color:white;}
+.rate-inp:focus{outline:none;border-color:rgba(255,255,255,.4);}
+.conv-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:10px;}
+.conv-lbl{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink4);margin-bottom:10px;}
+.conv-field{position:relative;margin-bottom:10px;}
+.conv-unit{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:12px;color:var(--ink3);pointer-events:none;}
+.conv-inp{width:100%;border:2px solid var(--border);border-radius:12px;padding:12px 55px 12px 14px;font-size:18px;font-family:inherit;background:var(--paper);color:var(--ink);transition:border-color .2s;}
+.conv-inp:focus{outline:none;border-color:var(--amber);}
+.result-box{background:var(--amber-bg);border:2px solid var(--amber-border);border-radius:12px;padding:12px 14px;display:flex;align-items:baseline;gap:6px;}
+.result-num{font-family:'Noto Serif TC',serif;font-size:24px;font-weight:600;color:#7A5810;}
+.result-unit{font-size:12px;color:#9A7030;}
+.quick-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.quick-btn{background:var(--paper);border:1.5px solid var(--border2);border-radius:8px;padding:5px 11px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--ink2);transition:all .15s;}
+.quick-btn:hover{background:var(--amber-bg);border-color:var(--amber-border);color:#7A5810;}
+.add-log-row{display:flex;gap:8px;margin-top:10px;}
+.log-note-inp{flex:1;border:2px solid var(--border);border-radius:10px;padding:8px 12px;font-size:13px;font-family:inherit;background:var(--paper);color:var(--ink);}
+.log-note-inp:focus{outline:none;border-color:var(--sage);}
+.add-log-btn{background:var(--sage-bg);border:2px solid var(--sage-border);border-radius:10px;padding:8px 14px;font-size:12px;cursor:pointer;font-family:inherit;color:var(--sage);font-weight:500;white-space:nowrap;transition:background .15s;}
+.add-log-btn:hover{background:#D0ECD8;}
+.add-log-hint{font-size:11px;color:var(--ink4);margin-top:5px;}
+.expense-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:10px;}
+.expense-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.expense-title{font-size:13px;font-weight:500;}
+.expense-clear{font-size:11px;color:var(--rose);cursor:pointer;border:1.5px solid var(--rose-border);background:var(--rose-bg);border-radius:6px;padding:2px 8px;}
+.expense-list{list-style:none;margin-bottom:12px;}
+.expense-item{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px dashed var(--border);}
+.expense-item:last-child{border-bottom:none;}
+.exp-del{width:18px;height:18px;border-radius:50%;background:var(--rose-bg);border:1px solid var(--rose-border);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:9px;color:var(--rose);flex-shrink:0;}
+.exp-note{flex:1;font-size:13px;color:var(--ink2);}
+.exp-krw{font-size:13px;font-weight:500;text-align:right;}
+.exp-twd{font-size:11px;color:var(--ink3);text-align:right;}
+.exp-empty{font-size:12px;color:var(--ink4);text-align:center;padding:1rem 0;}
+.total-box{background:var(--paper);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:baseline;border:1.5px solid var(--border);}
+.total-lbl{font-size:11px;color:var(--ink3);margin-bottom:2px;}
+.total-krw{font-family:'Noto Serif TC',serif;font-size:20px;font-weight:600;}
+.total-twd{font-size:11px;color:var(--ink3);margin-top:1px;}
+.ref-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:10px;}
+.ref-title{font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink4);margin-bottom:12px;}
+.ref-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.ref-item{background:var(--paper);border-radius:10px;padding:10px 12px;}
+.ref-name{font-size:12px;font-weight:500;}
+.ref-krw{font-size:10px;color:var(--ink3);margin-top:1px;}
+.ref-twd{font-size:13px;font-weight:500;color:#7A5810;margin-top:3px;}
+
+/* ITINERARY */
+.day-nav-bar{background:var(--card);border-bottom:2px solid var(--border);overflow-x:auto;scrollbar-width:none;}
+.day-nav-bar::-webkit-scrollbar{display:none;}
+.day-nav-inner{display:flex;padding:0 .5rem;min-width:max-content;}
+.day-btn{padding:12px 14px;font-size:12px;color:var(--ink3);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s;}
+.day-btn.active{color:var(--rust);border-bottom-color:var(--rust);font-weight:500;}
+.day-section{display:none;}
+.day-section.active{display:block;}
+.day-kicker{padding:1.25rem 0 1rem;border-bottom:2px dashed var(--border);margin-bottom:1.25rem;}
+.day-kicker-date{font-family:'Noto Serif TC',serif;font-size:30px;font-weight:600;line-height:1;margin-bottom:4px;}
+.day-kicker-date span{font-size:18px;color:var(--ink3);}
+.day-kicker-title{font-size:15px;font-weight:500;margin-bottom:2px;}
+.day-kicker-sub{font-size:12px;color:var(--ink3);}
+
+.spot-group{background:var(--card);border:2px solid var(--border);border-radius:16px;margin-bottom:10px;overflow:hidden;}
+.sg-head{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;user-select:none;transition:background .15s;}
+.sg-head:hover{background:var(--paper);}
+.sg-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+.sg-info{flex:1;}
+.sg-time{font-size:11px;color:var(--ink3);margin-bottom:1px;}
+.sg-name{font-size:14px;font-weight:500;}
+.sg-preview{font-size:11px;color:var(--ink3);margin-top:2px;}
+.sg-arr{width:24px;height:24px;border-radius:50%;background:var(--paper);border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:10px;color:var(--ink3);flex-shrink:0;transition:transform .25s;}
+.sg-body{display:none;border-top:1.5px dashed var(--border);}
+.sg-body.open{display:block;}
+.sg-detail{padding:13px 15px;}
+.sg-desc{font-size:13px;color:var(--ink2);line-height:1.8;margin-bottom:10px;}
+.sg-tags{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.tag{display:inline-block;font-size:11px;padding:2px 10px;border-radius:99px;border:1.5px solid;}
+.tag-food{background:var(--amber-bg);color:#7A5810;border-color:var(--amber-border);}
+.tag-scent{background:var(--sage-bg);color:var(--sage);border-color:var(--sage-border);}
+.tag-creative{background:var(--lav-bg);color:var(--lav);border-color:var(--lav-border);}
+.tag-meal{background:var(--rust-bg);color:var(--rust);border-color:var(--rust-border);}
+.tag-cafe{background:var(--blue-bg);color:var(--blue);border-color:var(--blue-border);}
+.tag-shop{background:var(--rose-bg);color:var(--rose);border-color:var(--rose-border);}
+.tag-note{background:var(--paper);color:var(--ink3);border-color:var(--border);}
+.sg-actions{display:flex;gap:7px;flex-wrap:wrap;}
+.map-pill{display:inline-flex;align-items:center;gap:3px;font-size:11px;color:var(--sage);border:1.5px solid var(--sage-border);background:var(--sage-bg);border-radius:99px;padding:3px 10px;transition:background .15s;}
+.map-pill:hover{background:#D0ECD8;}
+
+.notice{background:var(--amber-bg);border:2px solid var(--amber-border);border-radius:12px;padding:11px 14px;font-size:12px;color:#7A5810;margin-bottom:1.25rem;line-height:1.75;}
+.dinner-ig{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--rose);border:2px solid var(--rose-border);background:var(--rose-bg);border-radius:8px;padding:5px 12px;margin-bottom:12px;cursor:pointer;transition:background .15s;}
+.dinner-ig:hover{background:#F8DDE4;}
+.dinner-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;}
+.dinner-card{background:var(--card);border:2px solid var(--border);border-radius:14px;padding:12px 14px;cursor:pointer;transition:border-color .15s;}
+.dinner-card:hover{border-color:var(--border2);}
+.dinner-card.sel{border-color:var(--rust);background:var(--rust-bg);}
+.dc-name{font-size:13px;font-weight:500;margin-bottom:3px;}
+.dc-type{font-size:11px;color:var(--ink3);margin-bottom:4px;}
+.dc-hrs{font-size:11px;color:var(--ink4);}
+.dc-check{display:none;font-size:11px;color:var(--rust);font-weight:500;margin-top:5px;}
+.dinner-card.sel .dc-check{display:block;}
+.itin-flight{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:1.25rem;margin-bottom:1.25rem;}
+.footer{text-align:center;padding:2rem 1rem;font-size:11px;color:var(--ink4);border-top:2px dashed var(--border);letter-spacing:.05em;}
+@media(max-width:400px){.dinner-grid,.ref-grid{grid-template-columns:1fr;}}
+
+.taxi-divider{display:flex;align-items:center;gap:10px;margin:1.25rem 0 1rem;}
+.taxi-line{flex:1;height:1px;background:var(--border);}
+.taxi-pill{background:var(--paper);border:1.5px solid var(--border2);border-radius:99px;padding:5px 14px;font-size:12px;color:var(--ink2);white-space:nowrap;}
+.exhibit-card{background:var(--card);border:2px solid var(--border);border-radius:16px;padding:14px 16px;margin-bottom:10px;}
+.exhibit-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.exhibit-name{font-size:16px;font-weight:500;color:var(--ink);}
+.exhibit-badge{background:var(--blue-bg);color:var(--blue);font-size:11px;padding:2px 8px;border-radius:var(--r);white-space:nowrap;flex-shrink:0;border:1.5px solid var(--blue-border);}
+.exhibit-meta{font-size:12px;color:var(--ink2);line-height:1.6;margin-bottom:6px;}
+.exhibit-warn{font-size:11px;color:var(--rose);font-weight:500;}
+.scatter-card{background:var(--card);border:2px solid var(--border2);border-radius:16px;padding:14px 16px;margin-bottom:10px;}
+.scatter-badge{background:var(--sage-bg);color:var(--sage);font-size:11px;padding:2px 8px;border-radius:var(--r);white-space:nowrap;flex-shrink:0;border:1.5px solid var(--sage-border);}
+.meal-card-full{background:var(--card);border:2px solid var(--border);border-radius:20px;padding:14px 16px;margin-bottom:10px;}
+.meal-card-full.takeout{border-style:dashed;border-color:var(--border2);}
+.meal-top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.meal-title{font-size:16px;font-weight:500;color:var(--ink);}
+.meal-bdg{font-size:11px;padding:2px 8px;border-radius:var(--r);white-space:nowrap;flex-shrink:0;font-weight:500;}
+.meal-bdg.lunch{background:var(--rust-bg);color:var(--rust);border:1.5px solid var(--rust-border);}
+.meal-bdg.dinner{background:var(--rust-bg);color:var(--rust);border:1.5px solid var(--rust-border);}
+.meal-bdg.bfast{background:var(--amber-bg);color:#7A5810;border:1.5px solid var(--amber-border);}
+.meal-bdg.takeout{background:var(--paper);color:var(--ink3);border:1.5px solid var(--border2);}
+.meal-info{font-size:12px;color:var(--ink2);margin-bottom:8px;line-height:1.6;}
+.meal-rec-box{background:var(--paper);border-radius:10px;padding:8px 10px;font-size:12px;color:var(--ink2);}
+.meal-rec-box strong{color:var(--ink);font-weight:500;}
+.meal-note-sm{font-size:11px;color:var(--ink3);margin-top:4px;}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;}
+.btn-map{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--sage);border:1.5px solid var(--sage-border);border-radius:99px;padding:3px 10px;background:var(--sage-bg);text-decoration:none;}
+.btn-ig{display:inline-flex;align-items:center;gap:4px;font-size:11px;color:var(--rose);border:1.5px solid var(--rose-border);border-radius:99px;padding:3px 10px;background:var(--rose-bg);text-decoration:none;}
+.sg-map-block{border-radius:12px;overflow:hidden;border:1.5px solid var(--border);margin-bottom:6px;}
+.sg-map-block iframe{display:block;width:100%;height:200px;border:none;}
+.sg-route-btn{display:flex;align-items:center;justify-content:center;background:var(--ink);color:white;border-top:none;padding:9px;font-size:12px;font-weight:500;text-decoration:none;border-radius:0 0 10px 10px;}
+.sg-route-btn:hover{opacity:.85;}
+.ig-ref-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;}
+.notice-box{background:var(--amber-bg);border:2px solid var(--amber-border);border-radius:12px;padding:11px 14px;font-size:12px;color:#7A5810;margin-bottom:1rem;line-height:1.75;}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  
+  <div class="hero-eyebrow">Seoul · Korea · 2025</div>
+  <div style="margin-bottom:.5rem">
+    <div class="hero-title">首爾自由行</div>
+    
+  </div>
+  <div class="hero-date">April 22 – 26, 2025</div>
+  <div class="hero-chips">
+    <span class="hero-chip">金浦 ↔ 松山</span>
+    <span class="hero-chip">5 天 4 夜</span>
+    <span class="hero-chip">安國 · 聖水 · 江南</span>
+  </div>
+</div>
+
+<div class="top-bar">
+  <div class="top-tab active" onclick="switchTop('overview')">行程總覽</div>
+  <div class="top-tab" onclick="switchTop('currency')">韓幣換算</div>
+  <div class="top-tab" onclick="switchTop('itinerary')">每日行程</div>
+</div>
+
+<div class="main">
+
+<!-- ══ TAB 1: OVERVIEW ══ -->
+<div class="tab-section active" id="sec-overview">
+
+  <div class="sec-div">
+    <svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <div class="sec-label">班機資訊</div>
+    <svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="flight-card">
+    <svg class="flight-stripe" viewBox="0 0 300 4" preserveAspectRatio="none"><path d="M0 2 Q20 0 40 2 Q60 0 80 2 Q100 0 120 2 Q140 0 160 2 Q180 0 200 2 Q220 0 240 2 Q260 0 280 2 Q295 0 300 2" fill="none" stroke="#C9A030" stroke-width="3.5" stroke-linecap="round" opacity=".55"/></svg>
+    <div style="margin-top:8px">
+      <div class="flight-badge">去程 · 4/22</div>
+      <div class="flight-row">
+        <div class="flight-iata">TSA</div>
+        <div class="flight-mid"><div class="flight-dur">2h 25m</div><div class="flight-track"></div></div>
+        <div class="flight-iata" style="text-align:right">GMP</div>
+      </div>
+      <div class="flight-times">
+        <div><div class="ft-time">14:00</div><div class="ft-sub">松山 T1 起飛</div></div>
+        <div style="text-align:right"><div class="ft-time">17:25</div><div class="ft-sub">金浦 I 抵達</div></div>
+      </div>
+      <div class="flight-meta">
+        <span style="font-size:11px;color:var(--ink3)">TW668</span>
+        <span style="font-size:11px;font-weight:500">RP995Y</span>
+      </div>
+    </div>
+    <div class="flight-sep">回程 · 4/26</div>
+    <div>
+      <div class="flight-badge ret">回程 · 4/26</div>
+      <div class="flight-row">
+        <div class="flight-iata">GMP</div>
+        <div class="flight-mid"><div class="flight-dur">2h 40m</div><div class="flight-track"></div></div>
+        <div class="flight-iata" style="text-align:right">TSA</div>
+      </div>
+      <div class="flight-times">
+        <div><div class="ft-time">13:55</div><div class="ft-sub">金浦 I 起飛</div></div>
+        <div style="text-align:right"><div class="ft-time">15:35</div><div class="ft-sub">松山 T1 抵達</div></div>
+      </div>
+      <div class="flight-meta">
+        <span style="font-size:11px;color:var(--ink3)">CI261</span>
+        <span style="font-size:11px;font-weight:500">EERFM3</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-div">
+    <svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <div class="sec-label">住宿</div>
+    <svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </div>
+
+  <div class="card-base">
+    <div class="field-label">飯店名稱</div>
+    <input class="field-input" id="h-name" placeholder="填入飯店名稱..." oninput="updateHotel()">
+    <div class="field-label">地區 / 備註</div>
+    <input class="field-input" id="h-area" placeholder="例：鐘路區・近安國站" oninput="updateHotel()" style="margin-bottom:0">
+    <div class="hotel-result" id="h-result"></div>
+  </div>
+
+  <div class="sec-div">
+    <svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <div class="sec-label">每日景點</div>
+    <svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg>
+  </div>
+
+  <!-- 4/22 -->
+  <div class="day-ov">
+    <div class="day-ov-head" onclick="togOv('ov22',this)">
+      <div class="day-ov-num">22</div>
+      <div class="day-ov-info"><div class="day-ov-title">抵達 · 東大門</div><div class="day-ov-meta">金浦 17:25 落地</div></div>
+      <div class="day-ov-arrow">▾</div>
+    </div>
+    <div class="day-ov-body" id="ov22">
+      <ul class="gmap-list">
+        <li class="gmap-item"><div class="gmap-num" style="background:#888">1</div><div class="gmap-info"><div class="gmap-name">金浦國際機場</div><div class="gmap-tag">抵達 · 入境</div></div><div class="gmap-time">17:25</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#C8521A">2</div><div class="gmap-info"><div class="gmap-name">東大門購物商圈</div><div class="gmap-sub">GOTO MALL · Doota · APM</div><div class="gmap-tag">24小時購物</div></div><div class="gmap-time">夜間</div></li>
+      </ul>
+      <a class="open-route" href="https://maps.google.com/?q=동대문+역사문화공원역+서울" target="_blank">Open route</a>
+    </div>
+  </div>
+
+  <!-- 4/23 -->
+  <div class="day-ov">
+    <div class="day-ov-head" onclick="togOv('ov23',this)">
+      <div class="day-ov-num">23</div>
+      <div class="day-ov-info"><div class="day-ov-title">安國 · 北村 · 益善洞</div><div class="day-ov-meta">全程步行 · 15 個景點</div></div>
+      <div class="day-ov-arrow">▾</div>
+    </div>
+    <div class="day-ov-body" id="ov23">
+      <ul class="gmap-list">
+        <li class="gmap-item"><div class="gmap-num" style="background:#B07A2A">1</div><div class="gmap-info"><div class="gmap-name">Artist Bakery</div><div class="gmap-sub">4.3 ★ (826) · Bakery</div><div class="gmap-tag">早餐，內用可頌</div></div><div class="gmap-time">7:30</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#B07A2A">2</div><div class="gmap-info"><div class="gmap-name">London Bagel Museum</div><div class="gmap-sub">4.1 ★ (2,138) · Bagel Shop</div><div class="gmap-tag">外帶貝果備中午</div></div><div class="gmap-time">8:30</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#3060A0">3</div><div class="gmap-info"><div class="gmap-name">Cafe Layered 北村</div><div class="gmap-sub">4.2 ★ · Cafe</div><div class="gmap-tag">等號碼 · 司康</div></div><div class="gmap-time">9:00</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#3A7A58">4</div><div class="gmap-info"><div class="gmap-name">Hetras</div><div class="gmap-sub">4.8 ★ (210) · 香氛</div><div class="gmap-tag">GD 聯名護手霜</div></div><div class="gmap-time">11:00</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#3A7A58">5</div><div class="gmap-info"><div class="gmap-name">Newmix Coffee</div><div class="gmap-sub">4.9 ★ (272) · Store</div><div class="gmap-tag">即溶咖啡試喝</div></div><div class="gmap-time">11:20</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#7060C0">6</div><div class="gmap-info"><div class="gmap-name">inour.mansion</div><div class="gmap-sub">5.0 ★ (19) · Store</div><div class="gmap-tag">文創貼紙選物</div></div><div class="gmap-time">11:40</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#C8521A">7</div><div class="gmap-info"><div class="gmap-name">無垢屋</div><div class="gmap-sub">4.6 ★ (344) · 韓食</div><div class="gmap-tag">午餐 · 蔘雞白飯</div></div><div class="gmap-time">12:00</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#3A7A58">8</div><div class="gmap-info"><div class="gmap-name">三清路香氛文創 7 間</div><div class="gmap-sub">Cosmic · TAMBURINS · NONFICTION · Borntostandout · Le Labo 等</div><div class="gmap-tag">香氛 · 文創</div></div><div class="gmap-time">13:30</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#C04060">9</div><div class="gmap-info"><div class="gmap-name">益善洞 4 間</div><div class="gmap-sub">小夏鹽田 · OBLESS · My Poetry · Vintage</div><div class="gmap-tag">下午茶 · 逛街</div></div><div class="gmap-time">16:30</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#9A8668">10</div><div class="gmap-info"><div class="gmap-name">西巡邏街 서순라길</div><div class="gmap-sub">4.6 ★ (57) · 宗廟石牆小路</div><div class="gmap-tag">益善洞後散步</div></div><div class="gmap-time">19:30</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#C8521A">11</div><div class="gmap-info"><div class="gmap-name">鐘路三街屋台街</div><div class="gmap-sub">步行 5 分鐘</div><div class="gmap-tag">晚餐 · 現場選擇</div></div><div class="gmap-time">20:00</div></li>
+      </ul>
+      <a class="open-route" href="https://maps.google.com/maps/dir/Artist+Bakery+Seoul/London+Bagel+Museum+Anguk/Hetras+Seoul/Muguok+Seoul/삼청로+서울/익선동+서울/종로3가+포차거리" target="_blank">Open route</a>
+    </div>
+  </div>
+
+  <!-- 4/24 -->
+  <div class="day-ov">
+    <div class="day-ov-head" onclick="togOv('ov24',this)">
+      <div class="day-ov-num">24</div>
+      <div class="day-ov-info"><div class="day-ov-title">狎鷗亭 · 江南</div><div class="day-ov-meta">地鐵 3 號線</div></div>
+      <div class="day-ov-arrow">▾</div>
+    </div>
+    <div class="day-ov-body" id="ov24">
+      <ul class="gmap-list">
+        <li class="gmap-item"><div class="gmap-num" style="background:#B07A2A">1</div><div class="gmap-info"><div class="gmap-name">Tour a Tour 투아투아</div><div class="gmap-sub">4.3 ★ (72) · Bakery · 6:00 開</div><div class="gmap-tag">早餐 · 酸種麵包</div></div><div class="gmap-time">8:00</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#C8521A">2</div><div class="gmap-info"><div class="gmap-name">Adidas Originals 旗艦店</div><div class="gmap-sub">4.3 ★ (63) · 限定款單品</div><div class="gmap-tag">逛街</div></div><div class="gmap-time">9:00</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#C8521A">3</div><div class="gmap-info"><div class="gmap-name">Kasina Dosan</div><div class="gmap-sub">4.8 ★ (88) · 厲害單品 · 11:00 開</div><div class="gmap-tag">逛街</div></div><div class="gmap-time">9:45</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#C04060">4</div><div class="gmap-info"><div class="gmap-name">Sinoon Flagship 시눈</div><div class="gmap-sub">5.0 ★ (366) · 溫柔浪漫感 · 12:00 開</div><div class="gmap-tag">服飾</div></div><div class="gmap-time">10:30</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#3060A0">5</div><div class="gmap-info"><div class="gmap-name">Chizh CHIZN 치즈앤</div><div class="gmap-sub">4.9 ★ (15) · 單身即地獄歐爸咖啡廳</div><div class="gmap-tag">咖啡休息</div></div><div class="gmap-time">11:00</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#9A8668">6</div><div class="gmap-info"><div class="gmap-name">ATiiSSU Dosan</div><div class="gmap-sub">4.4 ★ (18) · 帽子 · 11:00 開</div><div class="gmap-tag">帽子</div></div><div class="gmap-time">11:50</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#3A7A58">7</div><div class="gmap-info"><div class="gmap-name">Haus Nowhere Dosan（Gentle Monster）</div><div class="gmap-sub">4.6 ★ (250) · 藝術裝置 + 太陽眼鏡</div><div class="gmap-tag">必逛</div></div><div class="gmap-time">12:20</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#B07A2A">8</div><div class="gmap-info"><div class="gmap-name">Conte de Tulear</div><div class="gmap-sub">4.1 ★ (467) · Brunch · 11:00 開</div><div class="gmap-tag">中餐</div></div><div class="gmap-time">13:10</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#C8521A">9</div><div class="gmap-info"><div class="gmap-name">EPT Dosan</div><div class="gmap-sub">4.9 ★ (718) · 韓國街頭品牌鞋子</div><div class="gmap-tag">鞋子</div></div><div class="gmap-time">14:30</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#3A7A58">10</div><div class="gmap-info"><div class="gmap-name">LOE Dosan（Leo 香氛）</div><div class="gmap-sub">4.7 ★ (23) · 香水可刻字在瓶蓋</div><div class="gmap-tag">香氛</div></div><div class="gmap-time">15:05</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#C04060">11</div><div class="gmap-info"><div class="gmap-name">Atelier Nain</div><div class="gmap-sub">簡約少女風女裝 · 11:00 開</div><div class="gmap-tag">服飾</div></div><div class="gmap-time">15:40</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#7060C0">12</div><div class="gmap-info"><div class="gmap-name">MoMA Bookstore at Hyundai Card</div><div class="gmap-sub">4.6 ★ (5) · 質感小物 · 週一休 · 12:00 開</div><div class="gmap-tag">選物</div></div><div class="gmap-time">16:15</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#7060C0">13</div><div class="gmap-info"><div class="gmap-name">Pono Buono 포노 부오노</div><div class="gmap-sub">4.4 ★ (29) · 義式料理 · 18:00 開 · 週日休</div><div class="gmap-tag">晚餐 · 需 Catch Table 預約</div></div><div class="gmap-time">18:00</div></li>
+      </ul>
+      <a class="open-route" href="https://maps.google.com/maps/dir/Tour+a+Tour+Apgujeong/Adidas+Originals+Apgujeong/Kasina+Dosan/Sinoon+Dosan/CHIZN+Apgujeong/ATiiSSU+Dosan/Haus+Nowhere+Dosan/Conte+de+Tulear+Seoul/EPT+Dosan/LOE+Dosan/Atelier+Nain+Apgujeong/MoMA+Bookstore+Hyundai+Card/Pono+Buono+Seoul" target="_blank">Open route</a>
+    </div>
+  </div>
+
+  <!-- 4/25 -->
+  <div class="day-ov">
+    <div class="day-ov-head" onclick="togOv('ov25',this)">
+      <div class="day-ov-num">25</div>
+      <div class="day-ov-info"><div class="day-ov-title">聖水洞 · 首爾林</div><div class="day-ov-meta">地鐵 2 號線 · 更新中</div></div>
+      <div class="day-ov-arrow">▾</div>
+    </div>
+    <div class="day-ov-body" id="ov25">
+      <ul class="gmap-list">
+        <li class="gmap-item"><div class="gmap-num" style="background:#3A7A58">1</div><div class="gmap-info"><div class="gmap-name">聖水洞 散策</div><div class="gmap-sub">咖啡 · 文青 · 品牌快閃</div><div class="gmap-tag">全天</div></div><div class="gmap-time">全天</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#3A7A58">2</div><div class="gmap-info"><div class="gmap-name">首爾林 서울숲</div><div class="gmap-sub">公園 · 市集</div><div class="gmap-tag">下午</div></div><div class="gmap-time">PM</div></li>
+      </ul>
+      <a class="open-route" href="https://maps.google.com/maps/dir/성수역+서울/서울숲" target="_blank">Open route</a>
+    </div>
+  </div>
+
+  <!-- 4/26 -->
+  <div class="day-ov">
+    <div class="day-ov-head" onclick="togOv('ov26',this)">
+      <div class="day-ov-num">26</div>
+      <div class="day-ov-info"><div class="day-ov-title">回國</div><div class="day-ov-meta">金浦 13:55 起飛</div></div>
+      <div class="day-ov-arrow">▾</div>
+    </div>
+    <div class="day-ov-body" id="ov26">
+      <ul class="gmap-list">
+        <li class="gmap-item"><div class="gmap-num" style="background:#888">1</div><div class="gmap-info"><div class="gmap-name">退房 · 行李整理</div><div class="gmap-tag">建議 11:30 出發機場</div></div><div class="gmap-time">早上</div></li>
+        <li class="gmap-item"><div class="gmap-num" style="background:#C8521A">2</div><div class="gmap-info"><div class="gmap-name">金浦國際機場</div><div class="gmap-sub">CI261 · EERFM3</div><div class="gmap-tag">13:55 起飛</div></div><div class="gmap-time">11:30</div></li>
+      </ul>
+      <a class="open-route" href="https://maps.google.com/?q=김포국제공항" target="_blank">Open route</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══ TAB 2: CURRENCY ══ -->
+<div class="tab-section" id="sec-currency">
+  <div class="curr-hero">
+    <div class="curr-deco">₩</div>
+    <div class="curr-eye">今日參考匯率</div>
+    <div class="curr-rate">1 韓幣 = <span id="rate-disp">0.0233</span> 台幣</div>
+    <div class="curr-sub">₩ 1,000 ≈ NT$ <span id="per1k">23</span></div>
+    <div class="rate-row">
+      <span class="rate-lbl">修改匯率：</span>
+      <input class="rate-inp" type="number" id="rate" value="0.0233" step="0.0001" oninput="updateAll()">
+    </div>
+  </div>
+  <div class="conv-card">
+    <div class="conv-lbl">韓幣 → 台幣</div>
+    <div class="conv-field">
+      <input class="conv-inp" type="number" id="krw-inp" placeholder="0" oninput="krwCalc()">
+      <span class="conv-unit">₩ KRW</span>
+    </div>
+    <div class="result-box" id="krw-res"><span style="font-size:13px;color:var(--ink3)">輸入金額後顯示</span></div>
+    <div class="quick-row">
+      <button class="quick-btn" onclick="setK(5000)">₩5,000</button>
+      <button class="quick-btn" onclick="setK(10000)">₩10,000</button>
+      <button class="quick-btn" onclick="setK(30000)">₩30,000</button>
+      <button class="quick-btn" onclick="setK(50000)">₩50,000</button>
+      <button class="quick-btn" onclick="setK(100000)">₩100,000</button>
+    </div>
+    <div class="add-log-row">
+      <input class="log-note-inp" id="log-note" placeholder="備註（選填，例：Hetras 護手霜）">
+      <button class="add-log-btn" onclick="addLog()">+ 加入消費</button>
+    </div>
+    <div class="add-log-hint">換算後點「加入消費」可記錄本趟花費</div>
+  </div>
+  
+  <div class="expense-card">
+    <div class="expense-header">
+      <div class="expense-title">本趟消費記錄</div>
+      <button class="expense-clear" onclick="clearLog()">全部清除</button>
+    </div>
+    <ul class="expense-list" id="log-list">
+      <li class="exp-empty" id="log-empty">還沒有消費記錄</li>
+    </ul>
+    <div class="total-box">
+      <div><div class="total-lbl">總計韓幣</div><div class="total-krw">₩ <span id="total-krw">0</span></div><div class="total-twd">≈ NT$ <span id="total-twd">0</span></div></div>
+      <div style="text-align:right"><div class="total-lbl">筆數</div><div class="total-krw" style="font-size:20px"><span id="total-count">0</span> 筆</div></div>
+    </div>
+  </div>
+  <div class="ref-card">
+    <div class="ref-title">首爾常見消費參考</div>
+    <div class="ref-grid">
+      <div class="ref-item"><div class="ref-name">美式咖啡</div><div class="ref-krw">₩ 4,500 – 6,000</div><div class="ref-twd" id="r1">—</div></div>
+      <div class="ref-item"><div class="ref-name">鹽麵包 / 貝果</div><div class="ref-krw">₩ 3,000 – 5,000</div><div class="ref-twd" id="r2">—</div></div>
+      <div class="ref-item"><div class="ref-name">蔘雞套餐（無垢屋）</div><div class="ref-krw">₩ 16,000 – 18,000</div><div class="ref-twd" id="r3">—</div></div>
+      <div class="ref-item"><div class="ref-name">舒芙蕾蛋糕</div><div class="ref-krw">₩ 18,000 – 23,000</div><div class="ref-twd" id="r4">—</div></div>
+      <div class="ref-item"><div class="ref-name">Hetras 護手霜</div><div class="ref-krw">₩ 25,000</div><div class="ref-twd" id="r5">—</div></div>
+      <div class="ref-item"><div class="ref-name">烤肉 2 人份</div><div class="ref-krw">₩ 40,000 – 60,000</div><div class="ref-twd" id="r6">—</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ══ TAB 3: ITINERARY ══ -->
+<div class="tab-section" id="sec-itinerary">
+  <div class="day-nav-bar">
+    <div class="day-nav-inner">
+      <div class="day-btn active" onclick="switchDay('d22')">4/22 三</div>
+      <div class="day-btn" onclick="switchDay('d23')">4/23 四</div>
+      <div class="day-btn" onclick="switchDay('d24')">4/24 五</div>
+      <div class="day-btn" onclick="switchDay('d25')">4/25 六</div>
+      <div class="day-btn" onclick="switchDay('d26')">4/26 日</div>
+    </div>
+  </div>
+
+  <!-- 4/22 -->
+  <div class="day-section active" id="d22">
+    <div class="day-kicker"><div class="day-kicker-date">4/22 <span>三</span></div><div class="day-kicker-title">抵達首爾 · 東大門</div><div class="day-kicker-sub">金浦機場 17:25 落地</div></div>
+    <div class="itin-flight">
+      <div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">去程班機</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:11px;color:var(--ink3)">TW668 · <strong style="color:var(--ink)">RP995Y</strong></span><span style="background:var(--amber-bg);border:1.5px solid var(--amber-border);border-radius:6px;padding:2px 8px;font-size:11px;color:#7A5810">去程</span></div>
+      <div style="display:flex;align-items:center;margin-bottom:8px">
+        <div style="min-width:44px"><div style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:600">TSA</div><div style="font-size:10px;color:var(--ink3)">松山 T1</div></div>
+        <div style="flex:1;position:relative;margin:0 10px"><div style="height:1.5px;background:var(--border2);margin-top:12px"></div><div style="position:absolute;left:50%;transform:translateX(-50%);top:4px;font-size:9px;color:var(--ink4);white-space:nowrap">2h 25m</div></div>
+        <div style="min-width:44px;text-align:right"><div style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:600">GMP</div><div style="font-size:10px;color:var(--ink3)">金浦 I</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between"><div><div style="font-size:16px;font-weight:500">14:00</div><div style="font-size:10px;color:var(--ink3)">起飛</div></div><div style="text-align:right"><div style="font-size:16px;font-weight:500">17:25</div><div style="font-size:10px;color:var(--ink3)">抵達</div></div></div>
+    </div>
+    <div class="notice">抵達後先 Check in，東大門 24 小時營業，不用趕！</div>
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C8521A"></div><div class="sg-info"><div class="sg-time">Check in 後</div><div class="sg-name">東大門購物商圈</div><div class="sg-preview">GOTO MALL · Doota · 24小時</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">GOTO MALL、Doota Mall 等，24 小時營業。地鐵 2/4/5 號線東大門歷史文化公園站。</div><div class="sg-tags"><span class="tag tag-shop">購物</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?q=동대문+GOTO+MALL+서울" target="_blank">地圖</a></div></div></div></div>
+  </div>
+
+  <!-- 4/23 -->
+  <div class="day-section" id="d23">
+    <div class="day-kicker"><div class="day-kicker-date">4/23 <span>四</span></div><div class="day-kicker-title">安國 · 北村 · 三清路 · 景福宮西村</div><div class="day-kicker-sub">全程步行 + 計程車換區</div></div>
+
+    <div class="notice-box">6:30 起床立刻開 Catch Table，同時取 Artist Bakery 與無垢屋號碼！</div>
+
+    <!-- 早餐 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">早餐</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="meal-card-full">
+      <div class="meal-top-row"><div class="meal-title">Artist Bakery</div><div class="meal-bdg bfast">早餐</div></div>
+      <div class="meal-info">167 Anguk-dong, Jongno-gu · 07:30 開 · 麵包店 · 4.3 ★</div>
+      <div class="meal-rec-box">推薦 <strong>牛奶奶油鹽味麵包、松露蘑菇濃湯、肉桂奶油麵包</strong></div>
+      <div class="btn-row"><a class="btn-map" href="https://maps.google.com/?place_id=ChIJp1npFq-jfDURtn6eZYt-FZY" target="_blank">在 Google Maps 查看</a></div>
+    </div>
+
+    <div class="meal-card-full takeout">
+      <div class="meal-top-row"><div class="meal-title">倫敦貝果 London Bagel Museum</div><div class="meal-bdg takeout">外帶</div></div>
+      <div class="meal-info">20 Bukchon-ro 4-gil · 07:00 開 · 4.1 ★</div>
+      <div class="meal-rec-box">推薦 <strong>青蔥椒鹽、黑巧克力、藍莓貝果</strong></div>
+      <div class="meal-note-sm">多買幾個冷凍帶回台灣，微波 1 分鐘就好吃</div>
+      <div class="btn-row"><a class="btn-map" href="https://maps.google.com/?place_id=ChIJKw66zRCjfDURuaw9qYPdI-k" target="_blank">在 Google Maps 查看</a></div>
+    </div>
+
+    <!-- 北村三清路逛街 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">逛街路線</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="sg-map-block">
+      <iframe loading="lazy" src="https://www.google.com/maps/embed/v1/search?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU2xe8&q=Cafe+Layered+Bukchon,Hetras+Seoul,Newmix+Coffee+Seoul,TAMBURINS+Samcheong,NONFICTION+Samcheong,Borntostandout+Seoul,Le+Labo+Bukchon&language=zh-TW" allowfullscreen></iframe>
+      <a class="sg-route-btn" href="https://maps.google.com/maps/dir/Cafe+Layered+Bukchon/Hetras+Seoul/Newmix+Coffee+Anguk/inour+mansion+Seoul/Cosmic+Mansion+Seoul/TAMBURINS+Samcheong/NONFICTION+Samcheong+Seoul/Borntostandout+Samcheong/Le+Labo+Bukchon+Seoul" target="_blank">開始導航整條路線 →</a>
+    </div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#3060A0"></div><div class="sg-info"><div class="sg-time">08:00 開</div><div class="sg-name">Cafe Layered 北村</div><div class="sg-preview">咖啡廳 · 司康 · 等號碼空檔</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">韓屋改造，司康蛋糕豐富，等號碼的空白時間坐著吃拍照。4.2 ★</div><div class="sg-tags"><span class="tag tag-cafe">咖啡廳</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJr1nKrsSifDURgg2lrxJlNZU" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#3A7A58"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">Hetras + Newmix Coffee</div><div class="sg-preview">香氛 · 即溶咖啡伴手禮</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc"><strong>Hetras</strong>：GD 聯名護手霜 Daisy、hug soap 皂香。<br><strong>Newmix Coffee</strong>（30 秒路程）：全口味試喝，推薦抹茶拿鐵、香蕉牛奶，9:00 開。</div><div class="sg-tags"><span class="tag tag-scent">香氛</span><span class="tag tag-scent">伴手禮</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?cid=9106595857705841112" target="_blank">Hetras</a><a class="map-pill" href="https://maps.google.com/?cid=17825596156671371922" target="_blank">Newmix</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#7060C0"></div><div class="sg-info"><div class="sg-time">11:30 開</div><div class="sg-name">inour.mansion</div><div class="sg-preview">文創貼紙 · 插畫選物</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">文創貼紙、插畫文具，特色韓系設計。5.0 ★</div><div class="sg-tags"><span class="tag tag-creative">文創</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?cid=16400055528428242745" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#3A7A58"></div><div class="sg-info"><div class="sg-time">10:00 開</div><div class="sg-name">Cosmic Mansion · TAMBURINS · NONFICTION · Borntostandout · Le Labo</div><div class="sg-preview">三清路香氛 5 間</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc"><strong>Cosmic Mansion</strong>：小眾香氛<br><strong>TAMBURINS 三清旗艦</strong>：4 層樓香皂香水<br><strong>NONFICTION 三清店</strong>：高質感香氛，窗外景福宮<br><strong>Borntostandout</strong>：推薦 Drunk Lovers 系列<br><strong>Le Labo</strong>：韓屋改造，後院咖啡庭院休息</div><div class="sg-tags"><span class="tag tag-scent">香氛</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?q=삼청로+서울" target="_blank">三清路地圖</a></div></div></div></div>
+
+    <!-- 午餐 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">午餐</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="meal-card-full">
+      <div class="meal-top-row"><div class="meal-title">無垢屋 Muguok</div><div class="meal-bdg lunch">午餐</div></div>
+      <div class="meal-info">7 Yulgok-ro 1-gil, Jongno-gu · 11:30 – 14:00 · 17:30 – 20:00 · 4.6 ★ · 需 Catch Table 取號</div>
+      <div class="meal-rec-box">推薦 <strong>蔘雞白飯套餐、辣拌魷魚雞肉、清麴醬燉雞</strong></div>
+      <div class="btn-row"><a class="btn-map" href="https://maps.google.com/?place_id=ChIJR4-z3dmjfDUR81tFY1FOgGU" target="_blank">在 Google Maps 查看</a></div>
+    </div>
+
+    <!-- 計程車 -->
+    <div class="taxi-divider">
+      <div class="taxi-line"></div>
+      <div class="taxi-pill">🚕 計程車前往景福宮西村 · 約 ₩5,000</div>
+      <div class="taxi-line"></div>
+    </div>
+
+    <!-- 展覽 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">展覽</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="exhibit-card">
+      <div class="exhibit-top"><div class="exhibit-name">Ground Seesaw Seochon</div><div class="exhibit-badge">展覽</div></div>
+      <div class="exhibit-meta">18-8 Jahamun-ro 6-gil · 10:00 – 19:00 · 4.5 ★<br>多層樓藝術展覽空間，附設禮品店，每層不同主題</div>
+      <div class="exhibit-warn">最後入場時間 18:00，請注意！</div>
+      <div class="btn-row"><a class="btn-map" href="https://maps.google.com/?place_id=ChIJKX8W-HWjfDURFl_toYR-fD4" target="_blank">在 Google Maps 查看</a></div>
+    </div>
+
+    <!-- 西村逛街 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">逛街路線</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="ig-ref-row">
+      <a class="btn-ig" href="https://www.instagram.com/reel/DPV_Ng9jRAG/?igsh=OHdhY2ZlOWh1M3Rh" target="_blank">西村逛街參考 1</a>
+      <a class="btn-ig" href="https://www.instagram.com/reel/DUQST-GDzAp/?igsh=MWdnYnlsZG16ejZ2eg==" target="_blank">西村逛街參考 2</a>
+    </div>
+
+    <div class="sg-map-block">
+      <iframe loading="lazy" src="https://www.google.com/maps/embed/v1/search?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU2xe8&q=Folki+Seochon,ETC+Seoul+Seochon,Hotel+Paris+Chill+Seochon,Iulai+Seochon,Ofr+Seoul,Limduey+Seoul,Little+Tempo+Seoul,papierprost+Seoul,Reqins+Seoul&language=zh-TW" allowfullscreen></iframe>
+      <a class="sg-route-btn" href="https://maps.google.com/maps/dir/Ground+Seesaw+Seochon/Folki+Seoul/ETC+Seoul+Seochon/호텔파리칠+서울/홈오브하이+Seoul/Iulai+Seochon/Ofr+Seoul/Limduey+Seoul/Little+Tempo+Seoul/papierprost+Seoul/reqins+Seoul" target="_blank">開始導航整條路線 →</a>
+    </div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#3060A0"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">Folki</div><div class="sg-preview">韓屋咖啡廳 · 4.5 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">韓屋改造，挑高木樑，拍照氛圍超好。推薦 Einspanner、招牌奶油拿鐵。</div><div class="sg-tags"><span class="tag tag-cafe">咖啡廳</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJlSuJtW6jfDURxRAw7tPH_AU" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">12:00 開</div><div class="sg-name">ETC SEOUL</div><div class="sg-preview">韓國品牌選物 · 5.0 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">8 Pirundae-ro · 12:00 – 20:30 全週。韓國品牌服飾配件選物，Subu 涼鞋，店內有可愛狗狗，員工服務很好。</div><div class="sg-tags"><span class="tag tag-shop">選物</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJFaY0XACjfDURuxCwvR1LLWk" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">13:00 開</div><div class="sg-name">Hotel Paris Chill</div><div class="sg-preview">法式雜貨選物 · 4.8 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">11 Jahamun-ro 1ra-gil · 13:00 – 20:00（週一、二休）。法式風格餐具、明信片、生活選物。藏在通仁市場小巷，建議用 Naver 導航。</div><div class="sg-tags"><span class="tag tag-shop">選物</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJNwJYAwCjfDURsRwR5FkD4lU" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">12:00 開</div><div class="sg-name">hai（홈오브하이）</div><div class="sg-preview">生活選物 · 週一休</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">8 Jahamun-ro 10-gil · 12:00 – 20:00（週一休）。</div><div class="sg-tags"><span class="tag tag-shop">選物</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJsU2efwCjfDURdflWL299WhM" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">iulai</div><div class="sg-preview">女裝 · 店內有庭院 · 5.0 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">36 Jahamun-ro 10-gil · 11:00 – 20:00。服裝設計感強，店內有美麗庭院，服務人員說明很親切。</div><div class="sg-tags"><span class="tag tag-shop">女裝</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJJ7b9PQCjfDUR5wfgTka5Imc" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#7060C0"></div><div class="sg-info"><div class="sg-time">13:00 開</div><div class="sg-name">ofr Seoul</div><div class="sg-preview">書店 · 雜誌 · 飾品 · 4.2 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">9-4 Jahamun-ro 10-gil · 13:00 – 19:00。藝術雜誌、書籍、飾品，空間小但選物獨特。</div><div class="sg-tags"><span class="tag tag-creative">書店</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJZx_6TE-jfDURBS17Ul_8b-0" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#7060C0"></div><div class="sg-info"><div class="sg-time">13:00 開</div><div class="sg-name">Limduey</div><div class="sg-preview">貓咪主題文創 · 5.0 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">57 Jahamun-ro 7-gil · 13:00 – 19:00（週二休）。插畫明信片、貓咪選物，店主親筆繪製，獨一無二。</div><div class="sg-tags"><span class="tag tag-creative">文創</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJNTEDhnmZfDUROhn78dKh1NU" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#7060C0"></div><div class="sg-info"><div class="sg-time">13:00 開（週三至六）</div><div class="sg-name">Little Tempo</div><div class="sg-preview">文具 · 貼紙 · 印章 · 4.4 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">21 Jahamun-ro 7-gil, 2F · 13:00 – 19:00（週三至週六）。貼紙、印章、和紙膠帶，店員友善，禁止拍照。</div><div class="sg-tags"><span class="tag tag-creative">文具</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJZUPwv72ifDURDA4-MyF2OyI" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#7060C0"></div><div class="sg-info"><div class="sg-time">13:00 開（週三至六）</div><div class="sg-name">papierprost</div><div class="sg-preview">文具日記 · 試寫桌 · 4.8 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">1-10 Nuha-dong, 1F · 13:00 – 19:00（週三至週六）。店內有試寫桌，可免費使用各種紙膠帶貼紙，送小贈品很貼心。</div><div class="sg-tags"><span class="tag tag-creative">文具</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJ-Xf-w72ifDURudZ0q--DzCU" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">Reqins</div><div class="sg-preview">自有品牌選物</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">38 Jahamun-ro, 2F · 11:00 – 20:00（週一 12:00 開）。部分評論提到需票券才可入場，建議提前確認 Instagram。</div><div class="sg-tags"><span class="tag tag-shop">選物</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJvZloCcCjfDURffTj3Bs2p-U" target="_blank">地圖</a></div></div></div></div>
+
+    <!-- 西巡邏街 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">散步</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="scatter-card">
+      <div class="exhibit-top"><div class="exhibit-name">西巡邏街 서순라길</div><div class="scatter-badge">散步</div></div>
+      <div class="exhibit-meta">서순라길, Jongno-gu · 4.6 ★<br>宗廟石牆旁小路，咖啡廳、珠寶飾品店林立，夜晚氣氛尤佳</div>
+      <div class="btn-row"><a class="btn-map" href="https://maps.google.com/?place_id=ChIJdQZDUrGjfDURukzvBOvPi7c" target="_blank">在 Google Maps 查看</a></div>
+    </div>
+
+    <!-- 晚餐 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">晚餐</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="meal-card-full">
+      <div class="meal-top-row"><div class="meal-title">鐘路三街屋台街</div><div class="meal-bdg dinner">晚餐</div></div>
+      <div class="meal-info">종로3가 포차거리 · 現場選擇</div>
+      <div class="dinner-grid">
+        <div class="dinner-card" onclick="selD(this)"><div class="dc-name">鍾三肉</div><div class="dc-type">韓式烤肉</div><div class="dc-hrs">12:00 – 01:00</div><div class="dc-check">已選 ✓</div></div>
+        <div class="dinner-card" onclick="selD(this)"><div class="dc-name">李慶文米腸肥腸</div><div class="dc-type">米腸 / 內臟鍋</div><div class="dc-hrs">11:30 – 21:00</div><div class="dc-check">已選 ✓</div></div>
+        <div class="dinner-card" onclick="selD(this)"><div class="dc-name">將軍牡蠣包飯</div><div class="dc-type">牡蠣包飯</div><div class="dc-hrs">11:30 – 23:00</div><div class="dc-check">已選 ✓</div></div>
+        <div class="dinner-card" onclick="selD(this)"><div class="dc-name">米堂嫩豆腐</div><div class="dc-type">嫩豆腐鍋</div><div class="dc-hrs">10:30 – 21:00</div><div class="dc-check">已選 ✓</div></div>
+      </div>
+      <div class="btn-row" style="margin-top:12px">
+        <a class="btn-ig" href="https://www.instagram.com/reel/DFvDawqzi_d/?igsh=ZThmajJ0a2czam9v" target="_blank">IG 參考影片</a>
+        <a class="btn-map" href="https://maps.google.com/?q=종로3가+포차거리" target="_blank">在 Google Maps 查看</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─ 4/24 ─ -->
+  <div class="day-section" id="d24">
+    <div class="day-kicker"><div class="day-kicker-date">4/24 <span>五</span></div><div class="day-kicker-title">狎鷗亭 · 道山大路</div><div class="day-kicker-sub">全程步行 · 三餐＋逛街</div></div>
+
+    <!-- 早餐 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">早餐</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="meal-card-full">
+      <div class="meal-top-row"><div class="meal-title">투아투아 Tour a Tour</div><div class="meal-bdg bfast">早餐</div></div>
+      <div class="meal-info">44 Apgujeong-ro 48-gil · 06:00 開 · 麵包店 · 4.3 ★</div>
+      <div class="meal-rec-box">推薦 <strong>法式洋蔥湯鹽麵包、酸種可頌、Focaccia</strong></div>
+      <div class="btn-row"><a class="btn-map" href="https://maps.google.com/?place_id=ChIJa9_e3vCjfDURliAoTYJ9nmg" target="_blank">在 Google Maps 查看</a></div>
+    </div>
+
+    <!-- 逛街路線 1 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">逛街路線</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="sg-map-block">
+      <iframe loading="lazy" src="https://www.google.com/maps/embed/v1/search?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU2xe8&q=Atelier+Nain+Seoul,Adidas+Originals+Apgujeong,Kasina+Dosan,Sinoon+Dosan,Chizh+Apgujeong,ATiiSSU+Dosan,Haus+Nowhere+Dosan&language=zh-TW" allowfullscreen></iframe>
+      <a class="sg-route-btn" href="https://maps.google.com/maps/dir/Atelier+Nain+Seoul/adidas+Originals+Seoul+Flagship+apgujeong/kasina+dosan/Sinoon+Flagship+Store+Dosan/치즈앤+CHIZN/ATiiSSU+DOSAN/GENTLE+MONSTER+HAUS+NOWHERE+DOSAN" target="_blank">開始導航整條路線 →</a>
+    </div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">Atelier Nain</div><div class="sg-preview">簡約少女風女裝</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">39 Apgujeong-ro 48-gil · 11:00 – 21:00。簡約少女風，設計感好，空間寬敞。</div><div class="sg-tags"><span class="tag tag-shop">女裝</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJg-zeSQCjfDURY2U6tdM6SNo" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">Adidas Originals 旗艦</div><div class="sg-preview">限定款單品 · 世界前十旗艦</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">13 Apgujeong-ro 50-gil · 11:00 – 21:00。限定版、聯名款，其他地方買不到的款式這裡找。4.3 ★</div><div class="sg-tags"><span class="tag tag-shop">單品</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJF2lluIejfDURVdkKFutRd_0" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">Kasina Dosan</div><div class="sg-preview">厲害單品 · 4.8 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">27 Apgujeong-ro 42-gil · 11:00 – 20:00。韓國指標潮流選貨店，限定聯名球鞋配件。</div><div class="sg-tags"><span class="tag tag-shop">單品</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJYcbJYpOjfDURLI1OkpOjx44" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">12:00 開</div><div class="sg-name">Sinoon Flagship</div><div class="sg-preview">溫柔浪漫感 · 5.0 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">47 Apgujeong-ro 42-gil · 12:00 – 20:00。韓系女裝，附有小花園拍照超好看。</div><div class="sg-tags"><span class="tag tag-shop">女裝</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJBVB5eMq8fDURsYFhikVZgJc" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#3060A0"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">Chizh CHIZN</div><div class="sg-preview">單身即地獄歐爸咖啡廳 · 4.9 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">Apgujeong-ro 42-gil 4F · 11:00 – 23:00。必點焦糖南瓜藥菓乳酪蛋糕、開心果奶油拿鐵。</div><div class="sg-tags"><span class="tag tag-cafe">咖啡廳</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJR_Ea1OyjfDURCG5TINiCTIg" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">ATiiSSU Dosan</div><div class="sg-preview">帽子旗艦 · 4.4 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">44 Apgujeong-ro 46-gil · 11:00 – 21:00。熱門款常缺貨，建議先查官網確認庫存。</div><div class="sg-tags"><span class="tag tag-shop">帽子</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJA5GAEAujfDURyKMpMQe0nuU" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">Haus Nowhere（Gentle Monster）</div><div class="sg-preview">太陽眼鏡 · 藝術裝置 · 4.6 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">50 Apgujeong-ro 46-gil · 11:00 – 21:00。多層樓藝術裝置＋完整眼鏡系列，現場調整鏡框，提供稅退。</div><div class="sg-tags"><span class="tag tag-shop">眼鏡</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJhwsmIWSjfDUR2i2WRMv-RnE" target="_blank">地圖</a></div></div></div></div>
+
+    <!-- 中餐 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">中餐</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="meal-card-full">
+      <div class="meal-top-row"><div class="meal-title">Conte de Tulear</div><div class="meal-bdg lunch">中餐</div></div>
+      <div class="meal-info">신사동 646-21 · 11:00 – 23:00 · Brunch · 4.1 ★ · 尖峰時段可能需排隊</div>
+      <div class="meal-rec-box">推薦 <strong>酪梨吐司、Burrata 沙拉、Brioche 蛋糕鬆餅佐培根</strong><br><span style="font-size:11px;color:var(--ink3)">下午茶時段只供甜點與飲料</span></div>
+      <div class="btn-row"><a class="btn-map" href="https://maps.google.com/?place_id=ChIJ2WRvZE6ifDURZPz3i17it-g" target="_blank">在 Google Maps 查看</a></div>
+    </div>
+
+    <!-- 逛街路線 2 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">逛街路線</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="sg-map-block">
+      <iframe loading="lazy" src="https://www.google.com/maps/embed/v1/search?key=AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU2xe8&q=EPT+Dosan,LOE+Dosan+Seoul,MoMA+Bookstore+Hyundai+Card+Seoul&language=zh-TW" allowfullscreen></iframe>
+      <a class="sg-route-btn" href="https://maps.google.com/maps/dir/EPT+Dosan/LOE+Dosan+Seoul/MoMA+Bookstore+Hyundai+Card+Seoul" target="_blank">開始導航整條路線 →</a>
+    </div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C04060"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">EPT Dosan</div><div class="sg-preview">韓國街頭鞋款 · 4.9 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">25 Eonju-ro 168-gil · 11:00 – 20:00。韓國街頭滑板品牌，球鞋、帽子、T-shirt，服務評價超高。</div><div class="sg-tags"><span class="tag tag-shop">鞋子</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJBeOcLcWjfDURuCgoFDo4L80" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#3A7A58"></div><div class="sg-info"><div class="sg-time">11:00 開</div><div class="sg-name">LOE Dosan（Leo 香氛）</div><div class="sg-preview">香水可刻字 · 4.7 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">35 Eonju-ro 164-gil · 11:00 – 21:00。小眾香氛，約 ₩42,000/50ml，玻璃瓶蓋免費刻字，適合伴手禮。</div><div class="sg-tags"><span class="tag tag-scent">香氛</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJSUZOTwCjfDUR4eabbqYt7vk" target="_blank">地圖</a></div></div></div></div>
+
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#7060C0"></div><div class="sg-info"><div class="sg-time">12:00 開（週一休）</div><div class="sg-name">MoMA Bookstore</div><div class="sg-preview">質感選物 · 4.6 ★</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">18-10 Dosan-daero 45-gil · 12:00 – 21:00（週一休）。MoMA 紐約現代美術館選物，設計書籍、文具。持現代卡享九折。</div><div class="sg-tags"><span class="tag tag-creative">選物</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?place_id=ChIJp_gQAwSjfDURnSb5yuPJPp0" target="_blank">地圖</a></div></div></div></div>
+
+    <!-- 晚餐 -->
+    <div class="sec-div"><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg><div class="sec-label">晚餐</div><svg class="sec-line" height="8" viewBox="0 0 200 8" preserveAspectRatio="none"><path d="M0 5 Q50 2 100 5 Q150 2 200 5" fill="none" stroke="#EDE0C4" stroke-width="2.5" stroke-linecap="round"/></svg></div>
+
+    <div class="meal-card-full">
+      <div class="meal-top-row"><div class="meal-title">Pono Buono 포노 부오노</div><div class="meal-bdg dinner">晚餐</div></div>
+      <div class="meal-info">Dosan-daero 45-gil, 8-7 2F · 18:00 – 00:00 · 週日公休 · 義式料理 · 4.4 ★ · 需 Catch Table 預約</div>
+      <div class="meal-rec-box">推薦 <strong>Hidden Pasta、特選前菜三件組、特製麵包</strong></div>
+      <div class="btn-row"><a class="btn-map" href="https://maps.google.com/?place_id=ChIJVbm0DQCjfDURU1wpdoNWanc" target="_blank">在 Google Maps 查看</a></div>
+    </div>
+  </div>
+
+
+
+  <div class="day-section" id="d25">
+    <div class="day-kicker"><div class="day-kicker-date">4/25 <span>六</span></div><div class="day-kicker-title">聖水洞 · 首爾林</div><div class="day-kicker-sub">地鐵 2 號線 聖水站</div></div>
+    <div class="notice">聖水洞細節景點規劃中，即將補充！</div>
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#3A7A58"></div><div class="sg-info"><div class="sg-time">全天</div><div class="sg-name">聖水洞 散策</div><div class="sg-preview">咖啡 · 文青 · 品牌快閃</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">首爾最新潮的文青街區，精品咖啡廳、品牌快閃店密集。</div><div class="sg-tags"><span class="tag tag-cafe">咖啡</span><span class="tag tag-shop">選物</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?q=성수동+서울" target="_blank">地圖</a></div></div></div></div>
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#3A7A58"></div><div class="sg-info"><div class="sg-time">下午</div><div class="sg-name">首爾林 서울숲</div><div class="sg-preview">公園散步 · 假日市集</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">聖水洞步行可達的大型公園，假日有市集。地鐵分盆線 서울숲站。</div><div class="sg-tags"><span class="tag tag-note">公園</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?q=서울숲" target="_blank">地圖</a></div></div></div></div>
+  </div>
+
+  <!-- 4/26 -->
+  <div class="day-section" id="d26">
+    <div class="day-kicker"><div class="day-kicker-date">4/26 <span>日</span></div><div class="day-kicker-title">回國</div><div class="day-kicker-sub">建議 11:30 前到機場</div></div>
+    <div class="itin-flight">
+      <div style="font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink4);margin-bottom:10px">回程班機</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:11px;color:var(--ink3)">CI261 · <strong style="color:var(--ink)">EERFM3</strong></span><span style="background:var(--paper);border:1.5px solid var(--border2);border-radius:6px;padding:2px 8px;font-size:11px;color:var(--ink2)">回程</span></div>
+      <div style="display:flex;align-items:center;margin-bottom:8px">
+        <div style="min-width:44px"><div style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:600">GMP</div><div style="font-size:10px;color:var(--ink3)">金浦 I</div></div>
+        <div style="flex:1;position:relative;margin:0 10px"><div style="height:1.5px;background:var(--border2);margin-top:12px"></div><div style="position:absolute;left:50%;transform:translateX(-50%);top:4px;font-size:9px;color:var(--ink4);white-space:nowrap">2h 40m</div></div>
+        <div style="min-width:44px;text-align:right"><div style="font-family:'Noto Serif TC',serif;font-size:18px;font-weight:600">TSA</div><div style="font-size:10px;color:var(--ink3)">松山 T1</div></div>
+      </div>
+      <div style="display:flex;justify-content:space-between"><div><div style="font-size:16px;font-weight:500">13:55</div><div style="font-size:10px;color:var(--ink3)">起飛</div></div><div style="text-align:right"><div style="font-size:16px;font-weight:500">15:35</div><div style="font-size:10px;color:var(--ink3)">抵達</div></div></div>
+    </div>
+    <div class="notice">13:55 起飛，建議 11:30 前到機場，預留 2.5 小時。</div>
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#888"></div><div class="sg-info"><div class="sg-time">早上</div><div class="sg-name">退房 · 最後採買</div><div class="sg-preview">便利商店 · 機場免稅</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">退房後可補買伴手禮，機場內也有免稅店。</div><div class="sg-tags"><span class="tag tag-note">提醒</span></div></div></div></div>
+    <div class="spot-group"><div class="sg-head" onclick="togSG(this)"><div class="sg-dot" style="background:#C8521A"></div><div class="sg-info"><div class="sg-time">約 11:30</div><div class="sg-name">前往金浦國際機場</div><div class="sg-preview">AREX 機場快線 或 計程車</div></div><div class="sg-arr">▾</div></div><div class="sg-body"><div class="sg-detail"><div class="sg-desc">AREX 從弘大約 10 分鐘。計程車約 ₩20,000 起。</div><div class="sg-tags"><span class="tag tag-note">交通</span></div><div class="sg-actions"><a class="map-pill" href="https://maps.google.com/?q=金浦國際機場" target="_blank">地圖</a></div></div></div></div>
+  </div>
+
+</div>
+</div>
+
+<div class="footer">Seoul · April 2025 · 行程持續更新中</div>
+
+<script>
+function switchTop(id){
+  document.querySelectorAll('.tab-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.top-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('sec-'+id).classList.add('active');
+  const i={overview:0,currency:1,itinerary:2}[id];
+  document.querySelectorAll('.top-tab')[i].classList.add('active');
+  if(id==='currency')updateAll();
+}
+function togOv(id,head){
+  const b=document.getElementById(id);
+  const arr=head.querySelector('.day-ov-arrow');
+  const open=b.classList.toggle('open');
+  arr.style.transform=open?'rotate(180deg)':'';
+}
+function togSG(head){
+  const body=head.nextElementSibling;
+  const arr=head.querySelector('.sg-arr');
+  const open=body.classList.toggle('open');
+  arr.style.transform=open?'rotate(180deg)':'';
+}
+function switchDay(id){
+  document.querySelectorAll('.day-section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.day-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const m={d22:0,d23:1,d24:2,d25:3,d26:4};
+  document.querySelectorAll('.day-btn')[m[id]].classList.add('active');
+}
+function selD(el){
+  document.querySelectorAll('.dinner-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function updateHotel(){
+  const n=document.getElementById('h-name').value.trim();
+  const a=document.getElementById('h-area').value.trim();
+  const d=document.getElementById('h-result');
+  if(n||a){d.textContent=(n||'飯店待填')+(a?' · '+a:'');d.classList.add('show');}
+  else d.classList.remove('show');
+}
+const logs=[];
+function getR(){return parseFloat(document.getElementById('rate').value)||0.0233;}
+function fmt(n){return Math.round(n).toLocaleString();}
+function krwCalc(){
+  const v=parseFloat(document.getElementById('krw-inp').value);
+  const b=document.getElementById('krw-res');
+  if(!v||isNaN(v)){b.innerHTML='<span style="font-size:13px;color:var(--ink3)">輸入金額後顯示</span>';return;}
+  b.innerHTML='<span class="result-num">NT$ '+fmt(v*getR())+'</span><span class="result-unit">台幣</span>';
+}
+function twdCalc(){
+  const v=parseFloat(document.getElementById('twd-inp').value);
+  const b=document.getElementById('twd-res');
+  if(!v||isNaN(v)){b.innerHTML='<span style="font-size:13px;color:var(--ink3)">輸入金額後顯示</span>';return;}
+  b.innerHTML='<span class="result-num">₩ '+fmt(v/getR())+'</span><span class="result-unit">韓幣</span>';
+}
+function setK(v){document.getElementById('krw-inp').value=v;krwCalc();}
+function addLog(){
+  const v=parseFloat(document.getElementById('krw-inp').value);
+  if(!v||isNaN(v)||v<=0)return;
+  const note=document.getElementById('log-note').value.trim()||'消費';
+  logs.push({krw:v,note});
+  document.getElementById('log-note').value='';
+  renderLog();
+}
+function delLog(i){logs.splice(i,1);renderLog();}
+function clearLog(){logs.length=0;renderLog();}
+function renderLog(){
+  const list=document.getElementById('log-list');
+  const empty=document.getElementById('log-empty');
+  if(logs.length===0){list.innerHTML='';list.appendChild(empty);empty.style.display='block';}
+  else{
+    empty.style.display='none';list.innerHTML='';
+    logs.forEach((l,i)=>{
+      const li=document.createElement('li');li.className='expense-item';
+      li.innerHTML=`<div class="exp-del" onclick="delLog(${i})">✕</div><div class="exp-note">${l.note}</div><div><div class="exp-krw">₩ ${fmt(l.krw)}</div><div class="exp-twd">≈ NT$ ${fmt(l.krw*getR())}</div></div>`;
+      list.appendChild(li);
+    });
+  }
+  const tot=logs.reduce((s,l)=>s+l.krw,0);
+  document.getElementById('total-krw').textContent=fmt(tot);
+  document.getElementById('total-twd').textContent=fmt(tot*getR());
+  document.getElementById('total-count').textContent=logs.length;
+}
+function updateAll(){
+  const r=getR();
+  document.getElementById('rate-disp').textContent=r.toFixed(4);
+  document.getElementById('per1k').textContent=fmt(1000*r);
+  krwCalc();twdCalc();
+  [[4500,6000],[3000,5000],[16000,18000],[18000,23000],[25000,25000],[40000,60000]].forEach((x,i)=>{
+    const el=document.getElementById('r'+(i+1));
+    if(el)el.textContent=x[0]===x[1]?'≈ NT$ '+fmt(x[0]*r):'NT$ '+fmt(x[0]*r)+' – '+fmt(x[1]*r);
+  });
+  renderLog();
+}
+window.addEventListener('load',updateAll);
+</script>
+</body>
+</html>  <!-- ─ 4/23 ─ -->
+  
